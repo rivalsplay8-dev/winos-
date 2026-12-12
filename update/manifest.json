@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
-  "published": "2026-12-12T18:28:17.416Z",
+  "version": "1.0.3",
+  "published": "2026-12-12T19:42:31.474Z",
   "files": [
     {
       "path": "ai/win-ai.html",
@@ -29,8 +29,8 @@
     },
     {
       "path": "features.js",
-      "sha256": "d73bf34a3e5aa2ee64cd2c0e1ad7ad68c316287b0acadb47e2fcc39e61667bb8",
-      "size": 30661
+      "sha256": "898fa912782568788b3e9863eb4bdb3c45e95cb9895b6721bba1eaf9f9daad36",
+      "size": 31209
     },
     {
       "path": "games/blacksite.html",
@@ -44,8 +44,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "0b32b1627ae116af557a2f79276db4383c54f64a964a0666d6f102190bf6f1b1",
-      "size": 21649
+      "sha256": "be1c448206160f9d9c5207371622b4eb824140bdb83ea855a3506d2c98ce36ad",
+      "size": 21680
     },
     {
       "path": "kernel.js",
@@ -74,13 +74,18 @@
     },
     {
       "path": "sw.js",
-      "sha256": "b526671762e1a370a36b000ba2fd2dfb4fdbfe308870890115713da0333eb28e",
-      "size": 1111
+      "sha256": "8b4bef0734a855d2013961992b709b56324743e2c717bd3f3aba28e4a38b3bbc",
+      "size": 1175
     },
     {
       "path": "system.js",
       "sha256": "b4ed24097d257e3d71feaeecde9d1b968528a0aacdbd4c24cda4f5e3113a20fb",
       "size": 34734
+    },
+    {
+      "path": "ui2.js",
+      "sha256": "a286c432f54af40127a11a83f9f34ac5bf45b97d04ce1992ff242610b392cba8",
+      "size": 2926
     },
     {
       "path": "update102.js",

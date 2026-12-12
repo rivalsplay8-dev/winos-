@@ -480,7 +480,8 @@
     body.innerHTML = `<div class="upd-wrap">
       <div class="upd-head"><div><h3>WinOS ${esc2(K.version)}</h3>
         <div class="muted">20 visible and 20 background updates are installed.</div></div>
-        <button class="upd-btn" data-check>Check for updates</button></div>
+        <div style="display:flex;gap:8px"><button class="upd-btn" data-check>Check for updates</button>
+        <button class="upd-btn" data-folder>Install update from folder</button></div></div>
       <h4>Visible updates</h4>${vis}
       <h4>Background updates</h4>${bg}
     </div>`;
@@ -490,6 +491,12 @@
       if (t.dataset && t.dataset.scale) { st().uiScale = +t.value; K.save(); applyScale(); }
     };
     body.onclick = async e => {
+      if (e.target.closest('[data-folder]')) {
+        if (!window.winos || !window.winos.updateFromFolder) return toast('Updates work in the WinOS desktop app');
+        const r = await window.winos.updateFromFolder();
+        return toast(r.updated ? `Update ${r.version} installed. Restart WinOS to finish.`
+          : r.upToDate ? 'WinOS is already on this version' : (r.reason || 'Could not install the update'));
+      }
       if (!e.target.closest('[data-check]')) return;
       if (!window.winos || !window.winos.checkUpdates) return toast('Update checks work in the WinOS desktop app');
       toast('Checking for updates...');

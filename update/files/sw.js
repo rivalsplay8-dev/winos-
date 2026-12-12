@@ -1,7 +1,8 @@
 // WinOS offline shell: network first, falling back to the cached copy when offline.
-const CACHE = 'winos-shell-v2';
+const CACHE = 'winos-shell-v3';
 const SHELL = ['index.html', 'icons.js', 'kernel.js', 'apps.js', 'emulator.js', 'media.js',
-  'shell.js', 'system.js', 'features.js'];
+  'shell.js', 'system.js', 'features.js', 'suite.js', 'cast.js', 'polish.js',
+  'update102.js', 'ui2.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
