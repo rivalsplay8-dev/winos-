@@ -347,7 +347,8 @@
     'Ctrl+Z       Undo the last delete, move or rename\n' +
     'Ctrl+F       Find in Notepad\n' +
     'Win+1 to 9   Open a taskbar app by position\n' +
-    'F5 / F6      Screenshot / start or stop screen recording\n' +
+    'F5 or F+5    Screenshot of WinOS (saved to Pictures)\n' +
+    'F6 or F+6    Start or stop recording WinOS (saved to Videos)\n' +
     'Win+E        File Explorer    Win+D  Show desktop\n' +
     'Alt+Tab      Switch windows   Ctrl+Shift+Esc  Task Manager\n' +
     'F1 or Win+/  This list');

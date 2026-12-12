@@ -34,9 +34,19 @@ async function saveMedia(folder, name, dataUrl, mime) {
 }
 const stamp = () => new Date().toLocaleString('sv').replace(/[: ]/g, '-');
 
-// ---------- screenshot (F5) and screen recording (F6) ----------
+// ---------- screenshot (F5 or F+5) and screen recording (F6 or F+6) ----------
+// Captures only the WinOS window, never the whole screen. Needs the desktop app (npm start).
+async function winosStream() {
+  const id = window.winos && window.winos.captureSource ? await window.winos.captureSource() : null;
+  if (!id) throw new Error('Capture only works in the WinOS desktop app (npm start).');
+  return navigator.mediaDevices.getUserMedia({
+    audio: false,
+    video: { mandatory: { chromeMediaSource: 'desktop', chromeMediaSourceId: id, maxFrameRate: 30 } }
+  });
+}
+
 async function captureFrame() {
-  const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+  const stream = await winosStream();
   try {
     const v = document.createElement('video');
     v.muted = true;
@@ -69,7 +79,7 @@ async function toggleRecording() {
   if (recorder) { recorder.stop(); return; }
   if (!window.MediaRecorder) return toast('Screen recording is not supported here.');
   try {
-    recStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+    recStream = await winosStream();
     recChunks = [];
     recorder = new MediaRecorder(recStream, { mimeType: MediaRecorder.isTypeSupported('video/webm') ? 'video/webm' : undefined });
     recorder.ondataavailable = e => { if (e.data && e.data.size) recChunks.push(e.data); };
@@ -389,3 +399,25 @@ function updateNightLight() {
   el.classList.toggle('hidden', !nightLightOn(nl, new Date()));
   el.style.opacity = (nl.strength / 100 * 0.6).toFixed(2);
 }
+
+// ---------- F+5 and F+6: press F together with 5 or 6 ----------
+// Works while WinOS has focus. Ignored while typing in a text box, and ignored on key repeat.
+(() => {
+  const held = new Set();
+  let fired = false;
+  const typing = t => !!t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+  addEventListener('keydown', e => {
+    if (!sessionActive || typing(e.target)) return;
+    const k = e.key.toLowerCase();
+    if (e.repeat) return;
+    held.add(k);
+    if (fired || !held.has('f')) return;
+    if (held.has('5')) { fired = true; e.preventDefault(); toast('Taking screenshot...'); takeScreenshot(); }
+    else if (held.has('6')) { fired = true; e.preventDefault(); toggleRecording(); }
+  });
+  addEventListener('keyup', e => {
+    held.delete(e.key.toLowerCase());
+    if (!held.has('f') || (!held.has('5') && !held.has('6'))) fired = false;
+  });
+  addEventListener('blur', () => { held.clear(); fired = false; });
+})();

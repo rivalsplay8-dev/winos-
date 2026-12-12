@@ -1,6 +1,6 @@
 {
-  "version": "1.0.4",
-  "published": "2026-12-12T20:15:35.750Z",
+  "version": "1.0.5",
+  "published": "2026-12-12T20:28:42.283Z",
   "files": [
     {
       "path": "ai/win-ai.html",
@@ -29,8 +29,8 @@
     },
     {
       "path": "features.js",
-      "sha256": "898fa912782568788b3e9863eb4bdb3c45e95cb9895b6721bba1eaf9f9daad36",
-      "size": 31209
+      "sha256": "f0eedf40e261b15d8954ebdc5208b6c4718dd8e5eab98323ab58ce879b90af4f",
+      "size": 31276
     },
     {
       "path": "games/blacksite.html",
@@ -54,8 +54,8 @@
     },
     {
       "path": "media.js",
-      "sha256": "2fe151ffcb6316cbbb40660072319561f9ecbaa2fff04f98c6d5fbcf8a4ea228",
-      "size": 18479
+      "sha256": "501d5f37956a4d5316f281c9529986e40a2689e6633b9f5750141e7945d5e699",
+      "size": 19828
     },
     {
       "path": "polish.js",
