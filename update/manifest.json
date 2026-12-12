@@ -1,0 +1,86 @@
+{
+  "version": "1.0.1",
+  "published": "2026-12-12T17:36:24.957Z",
+  "files": [
+    {
+      "path": "ai/win-ai.html",
+      "sha256": "ace16111516ab3ed96b8995824d692c70919bbf275ae8b99990152bfadf56bad",
+      "size": 63565
+    },
+    {
+      "path": "apps.js",
+      "sha256": "027dd49eaca064d3f1bd7d2473b569eb2b9e9fc78617cfd8178a3a52923c0477",
+      "size": 38329
+    },
+    {
+      "path": "cast-viewer.html",
+      "sha256": "9900110872219ea27be214e834cdeccae51492e916c00fe634caae050104020c",
+      "size": 2251
+    },
+    {
+      "path": "cast.js",
+      "sha256": "c649ac28a20bc2e0e9550b471b95f0e2499d5a1c22414cae22067cb9f9ac9020",
+      "size": 4115
+    },
+    {
+      "path": "emulator.js",
+      "sha256": "cf5631da801cb9f5b3c2dbbf2ef3c53a9f3f0111375ad3f49223aecc6d3f2551",
+      "size": 12538
+    },
+    {
+      "path": "features.js",
+      "sha256": "d73bf34a3e5aa2ee64cd2c0e1ad7ad68c316287b0acadb47e2fcc39e61667bb8",
+      "size": 30661
+    },
+    {
+      "path": "games/blacksite.html",
+      "sha256": "d932d3029ab6dcd3afbe9a1afbbc4f906fa5be95ee91392a30464678d5304387",
+      "size": 118268
+    },
+    {
+      "path": "icons.js",
+      "sha256": "1e058c3682022e4b0e45979aa5625c61a4426b8d25527e33210f62f43f80cf71",
+      "size": 5145
+    },
+    {
+      "path": "index.html",
+      "sha256": "5f09568f58f3ec4570a65583319e9cb7ed5ee97b8b9bd95cd5327a4d8c1f46ee",
+      "size": 21612
+    },
+    {
+      "path": "kernel.js",
+      "sha256": "e8168159fb919b54522a9894be1d9c1ac9cd30ab0c2889f032cce420bb3f4db4",
+      "size": 18702
+    },
+    {
+      "path": "media.js",
+      "sha256": "2fe151ffcb6316cbbb40660072319561f9ecbaa2fff04f98c6d5fbcf8a4ea228",
+      "size": 18479
+    },
+    {
+      "path": "polish.js",
+      "sha256": "948615cb21b69383933a76de986de8b0e9056a255234b2dd79e752e2834c57a6",
+      "size": 31278
+    },
+    {
+      "path": "shell.js",
+      "sha256": "b5b310671e61801f98c87390574a851822099b5923039534de5035d8a46096ff",
+      "size": 24425
+    },
+    {
+      "path": "suite.js",
+      "sha256": "f59f6739d9b2b90b9cc45c5e75f90557aed3d16c2e4b690af7f8078e22d8951c",
+      "size": 25779
+    },
+    {
+      "path": "sw.js",
+      "sha256": "b526671762e1a370a36b000ba2fd2dfb4fdbfe308870890115713da0333eb28e",
+      "size": 1111
+    },
+    {
+      "path": "system.js",
+      "sha256": "b4ed24097d257e3d71feaeecde9d1b968528a0aacdbd4c24cda4f5e3113a20fb",
+      "size": 34734
+    }
+  ]
+}

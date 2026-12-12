@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WinOS cast</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,sans-serif}
+  #v{width:100%;height:100%;object-fit:contain;background:#000}
+  #s{position:fixed;left:12px;bottom:12px;background:rgba(0,0,0,.7);padding:8px 12px;border-radius:8px;font-size:14px;max-width:90%}
+</style>
+</head>
+<body>
+<video id="v" autoplay playsinline muted></video>
+<div id="s">Starting...</div>
+<script>
+const code = new URLSearchParams(location.search).get('code') || '';
+const v = document.getElementById('v');
+const status = t => { document.getElementById('s').textContent = t; };
+(async () => {
+  if (!/^\d{6}$/.test(code)) return status('Add the 6-digit code from WinOS to the address, like ?code=123456');
+  status('Waiting for WinOS to start the cast...');
+  let offer = null;
+  for (let i = 0; i < 300 && !offer; i++) {
+    const r = await fetch('/cast/offer?code=' + code, { cache: 'no-store' });
+    if (r.ok) offer = await r.text();
+    else await new Promise(res => setTimeout(res, 1000));
+  }
+  if (!offer) return status('No cast found for this code. Check the code shown in WinOS.');
+  const pc = new RTCPeerConnection({ iceServers: [] });
+  pc.ontrack = e => {
+    v.srcObject = e.streams[0] || new MediaStream([e.track]);
+    status('Connected. Showing WinOS.');
+  };
+  pc.onconnectionstatechange = () => {
+    if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected') status('Connection lost.');
+  };
+  await pc.setRemoteDescription({ type: 'offer', sdp: offer });
+  await pc.setLocalDescription(await pc.createAnswer());
+  await new Promise(res => {
+    if (pc.iceGatheringState === 'complete') return res();
+    pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') res(); });
+    setTimeout(res, 4000);
+  });
+  const post = await fetch('/cast/answer?code=' + code, { method: 'POST', body: pc.localDescription.sdp });
+  if (!post.ok) return status('WinOS did not accept this viewer. Check the code.');
+  status('Connecting...');
+})().catch(e => status('Could not connect: ' + e.message));
+</script>
+</body>
+</html>
