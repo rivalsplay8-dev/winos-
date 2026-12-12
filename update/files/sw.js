@@ -2,7 +2,7 @@
 const CACHE = 'winos-shell-v3';
 const SHELL = ['index.html', 'icons.js', 'kernel.js', 'apps.js', 'emulator.js', 'media.js',
   'shell.js', 'system.js', 'features.js', 'suite.js', 'cast.js', 'polish.js',
-  'update102.js', 'ui2.js'];
+  'update102.js', 'ui2.js', 'profiles.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(

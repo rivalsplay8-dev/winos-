@@ -13,8 +13,14 @@
 //   Network         - reports connectivity (real browser traffic goes via the browser app)
 // ============================================================
 const K = (() => {
-  const KEY = 'winos';
-  const VERSION = '1.0.0';
+  // Each profile keeps its own saved desktop. The default profile keeps the original key.
+  const KEY = (() => {
+    try {
+      const id = localStorage.getItem('winos-active-profile');
+      return id && id !== 'default' ? 'winos-p-' + id : 'winos';
+    } catch { return 'winos'; }
+  })();
+  const VERSION = (window.winos && window.winos.version) || '1.0.0';
   const RAM_MB = 8192;
   const BASE_MB = 1400;
 
