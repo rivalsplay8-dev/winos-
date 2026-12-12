@@ -1,6 +1,6 @@
 {
   "version": "1.0.2",
-  "published": "2026-12-12T17:58:49.863Z",
+  "published": "2026-12-12T18:28:17.416Z",
   "files": [
     {
       "path": "ai/win-ai.html",
@@ -9,8 +9,8 @@
     },
     {
       "path": "apps.js",
-      "sha256": "027dd49eaca064d3f1bd7d2473b569eb2b9e9fc78617cfd8178a3a52923c0477",
-      "size": 38329
+      "sha256": "b4248d3c982a0cdd1e342d9d9248a6f779b42758aa8196a8b1277d74e2ed2475",
+      "size": 38375
     },
     {
       "path": "cast-viewer.html",
@@ -49,8 +49,8 @@
     },
     {
       "path": "kernel.js",
-      "sha256": "e8168159fb919b54522a9894be1d9c1ac9cd30ab0c2889f032cce420bb3f4db4",
-      "size": 18702
+      "sha256": "868413f2ed8b2844165509cac8cfef1105aa41b1374af644e71427c97d89d66f",
+      "size": 19356
     },
     {
       "path": "media.js",

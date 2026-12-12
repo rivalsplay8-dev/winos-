@@ -367,7 +367,18 @@ const K = (() => {
   // ---------- updates ----------
   const update = {
     current: () => S.version,
-    check() {
+    async check() {
+      // Use the real updater in the Electron main process when it is available
+      if (window.winos && window.winos.checkUpdates) {
+        const r = await window.winos.checkUpdates();
+        if (!r || !r.ok) {
+          const reason = (r && r.reason) || 'Could not reach the update server';
+          log('warn', 'update', 'Update check failed: ' + reason);
+          return { current: S.version, latest: null, reason };
+        }
+        log('info', 'update', r.updated ? 'Update ' + r.version + ' downloaded' : 'Update check: system is up to date');
+        return { current: r.upToDate ? r.version : S.version, latest: r.version };
+      }
       return new Promise(res => setTimeout(() => {
         log('info', 'update', 'Update check: system is up to date');
         res({ current: S.version, latest: S.version });

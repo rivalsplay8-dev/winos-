@@ -556,7 +556,7 @@ function renderSettings(body, api) {
       const u = $a('.upd', body);
       u.textContent = 'Checking…';
       const r = await K.update.check();
-      u.textContent = r.latest === r.current ? 'You are up to date.' : `Version ${r.latest} is available.`;
+      u.textContent = r.reason ? `Could not check: ${r.reason}` : (r.latest === r.current ? 'You are up to date.' : `Version ${r.latest} is available.`);
     }
     if (a === 'chpw') {
       const oldPw = $a('[data-pw=old]', body).value, newPw = $a('[data-pw=new]', body).value;
