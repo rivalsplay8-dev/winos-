@@ -109,6 +109,8 @@
     ['Internet', ['browser', 'zoom', 'winai']],
     ['Media', ['camera', 'gallery', 'mediaplayer', 'paint', 'weather']],
     ['Linux', ['linux', 'terminal']],
+    ['Fun', ['snake', 'ttt', 'memory', 'dice']],
+    ['Tools', ['timer', 'worldclock', 'charmap', 'colours', 'findfiles', 'texttools', 'typing']],
     ['System', ['explorer', 'settings', 'personalise', 'taskmgr', 'events', 'recycle', 'clock', 'updates', 'cast', 'emulator']]
   ];
   let allMode = false;
