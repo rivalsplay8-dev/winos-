@@ -1,6 +1,6 @@
 {
-  "version": "1.2.7",
-  "published": "2026-12-13T22:18:57.058Z",
+  "version": "1.2.8",
+  "published": "2026-12-13T22:57:34.066Z",
   "files": [
     {
       "path": "ai/win-ai.html",
@@ -34,8 +34,8 @@
     },
     {
       "path": "explorer-plus.js",
-      "sha256": "4746fba3bb924b343ae0714bb9e93858c36c1010b4d8b1ca2ed2a9d68320690f",
-      "size": 12383
+      "sha256": "25f2c72342b8f2f260c74bc7e828a5934078adbfb76a0c29d340910c80498b0e",
+      "size": 12584
     },
     {
       "path": "features.js",
@@ -59,8 +59,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "3d75cca4b95d6f6ad863f22ca92fcc39eecb4a8c7ddd1271082caf0cc2922701",
-      "size": 21962
+      "sha256": "956da656b4af990950587a221a38e0200fe3abaec99989f4f7873446a474e663",
+      "size": 22000
     },
     {
       "path": "kernel.js",
@@ -99,8 +99,8 @@
     },
     {
       "path": "sw.js",
-      "sha256": "d31f98124cd592178b7f731732ea11752b544f3fa9b2209ddfcfe35ddd47f8a0",
-      "size": 1289
+      "sha256": "4effdf80fca8fce9e1255b1ddbee32d3956778e177e21aa450a0ba132901ffca",
+      "size": 1306
     },
     {
       "path": "system.js",
@@ -121,6 +121,11 @@
       "path": "updnotify.js",
       "sha256": "a161027694bc239ed7f7811c881929509eb1b7cf446c86c63e2a3c61374168d8",
       "size": 740
+    },
+    {
+      "path": "winos-plus.js",
+      "sha256": "27cfbd4e0f89aea92ea1c9a625484bc6d11d226aa48ef59f44d7ad2d8a6da585",
+      "size": 30018
     },
     {
       "path": "winui.js",

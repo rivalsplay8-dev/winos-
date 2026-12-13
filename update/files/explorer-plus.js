@@ -213,6 +213,7 @@
     if (!clip) return toast('Nothing to paste. Copy or cut something first.');
     const dest = pathOf(body);
     if (!K.fs.canWrite(dest)) return toast('Access denied. This folder is protected.');
+    const made = window.wpBatchStart ? window.wpBatchStart() : null;   // lets Ctrl+Z undo the whole paste
     const destStr = dest.join('/');
     let done = 0;
     for (const src of clip.items) {
@@ -230,6 +231,7 @@
       }
     }
     if (clip.op === 'cut') clip = null;   // a cut is pasted once, like Windows
+    if (window.wpBatchEnd) window.wpBatchEnd(made, clip === null ? 'Paste' : 'Paste (copy)');
     if (done) toast(`Pasted ${done} item(s)`);
     refreshOf(body);
   }
