@@ -1,6 +1,6 @@
 {
   "version": "1.0.8",
-  "published": "2026-12-13T07:26:19.817Z",
+  "published": "2026-12-13T07:41:39.923Z",
   "files": [
     {
       "path": "ai/win-ai.html",
@@ -38,14 +38,19 @@
       "size": 118268
     },
     {
+      "path": "gaming.js",
+      "sha256": "17eec4c1266ed71784bdf5c65b3430003f65e3f1233d0d67f13582cf0a86629c",
+      "size": 5216
+    },
+    {
       "path": "icons.js",
       "sha256": "1e058c3682022e4b0e45979aa5625c61a4426b8d25527e33210f62f43f80cf71",
       "size": 5145
     },
     {
       "path": "index.html",
-      "sha256": "1c673b6af10fce4476318e5b954d99154dd30d58e9f656d9c9acb81aa41f4bf5",
-      "size": 21716
+      "sha256": "2ca620528e41feaa66435eab6b151ad22153b2c47d574897c7866a0abd9e1178",
+      "size": 21750
     },
     {
       "path": "kernel.js",
@@ -84,8 +89,8 @@
     },
     {
       "path": "sw.js",
-      "sha256": "f6150e4c87ca760a83a1313df7c6773bf33fa9ab05b55527b22eeb1d8be607e6",
-      "size": 1190
+      "sha256": "f0a00d5710c6cd5410299944b2af190234ce295901d741fed087e500099c0343",
+      "size": 1203
     },
     {
       "path": "system.js",
