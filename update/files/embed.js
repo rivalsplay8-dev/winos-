@@ -49,10 +49,21 @@
         place();
       };
 
-      body.querySelector('[data-pick]').onclick = async () => {
-        if (!inApp()) return toast('Run inside WinOS works in the desktop app on Windows.');
-        const file = await window.winos.embedPick();
-        if (file) startFile(file);
+      // Opens WinOS File Explorer so the user can pick a program. Programs are copied to the
+      // private WinOS folder first (exe:run), then started inside this window.
+      body.querySelector('[data-pick]').onclick = () => {
+        if (!inApp() || !window.winos.runExe) return toast('Run inside WinOS works in the desktop app on Windows.');
+        openApp('explorer', {
+          pick: true,
+          filter: /\.exe$/i,
+          onPick: async p => {
+            const name = p[p.length - 1];
+            const dataUrl = await K.fs.read(K.fs.get(p));
+            const r = await window.winos.runExe(name, dataUrl);
+            if (!r.ok) { if (r.error !== 'Cancelled') toast(r.error); return; }
+            startFile(r.path);
+          }
+        });
       };
 
       // Opened by double-clicking a program in File Explorer

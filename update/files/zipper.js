@@ -8,7 +8,7 @@
 (() => {
   const css = document.createElement('style');
   css.textContent = `
-    [data-a="extract"][hidden],[data-a="import"][hidden]{display:none!important}
+    [data-a="extract"][hidden],[data-a="import"][hidden],[data-a="choose"][hidden]{display:none!important}
     .row.sel{background:var(--accent-soft,rgba(0,120,212,.25))}`;
   document.head.appendChild(css);
 

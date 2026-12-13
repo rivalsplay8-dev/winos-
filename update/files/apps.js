@@ -49,6 +49,7 @@ function renderExplorer(body, api) {
       <button data-a="newfile">${ICON('plus', 14)} Text file</button>
       <button data-a="import">${ICON('plus', 14)} Import files</button>
       <button data-a="extract" hidden>${ICON('plus', 14)} Extract all</button>
+      <button data-a="choose" hidden>${ICON('plus', 14)} Choose</button>
       <input type="file" class="imp" multiple hidden>
     </div>
     <div class="list"></div><div class="status"></div>`;
@@ -87,6 +88,7 @@ function renderExplorer(body, api) {
       };
       row.ondblclick = async () => {
         if (node.type === 'dir') return go([...path, name]);
+        if (api.data && api.data.pick) return pickFile([...path, name]);
         if (/\.zip$/i.test(name)) {
           const r = await zipOps.openZip(path, name);
           if (!r.ok) return toast(r.error);
@@ -104,6 +106,7 @@ function renderExplorer(body, api) {
     }
     if (sel && !dir.children[sel]) sel = null;
     body.querySelector('[data-a="extract"]').hidden = !(sel && /\.zip$/i.test(sel) && dir.children[sel].type === 'file');
+    body.querySelector('[data-a="choose"]').hidden = !(api.data && api.data.pick && sel && dir.children[sel] && dir.children[sel].type === 'file');
     const locked = !K.fs.canWrite(path) ? '   Protected system folder (read-only)' : '';
     status.textContent = `${names.length} item(s)${locked}`;
   }
@@ -120,10 +123,22 @@ function renderExplorer(body, api) {
   function go(p) { path = p; refresh(); }
   api.refresh = refresh;
 
+  // Picker mode: the window was opened to choose a file (for example a program for "Run inside WinOS").
+  // Double-tap or press Choose on a matching file; the callback gets its path and the window closes.
+  function pickFile(p) {
+    const filter = api.data.filter;
+    const name = p[p.length - 1];
+    if (filter && !filter.test(name)) return toast(`Choose a file that matches ${filter.source}`);
+    const w = [...wins.values()].find(x => x.el.contains(body));
+    if (w) closeWin(w);
+    api.data.onPick(p);
+  }
+
   body.onclick = e => {
     const a = e.target.closest('[data-a]')?.dataset.a;
     if (a === 'up' && path.length) go(path.slice(0, -1));
     if (a === 'import') body.querySelector('.imp').click();
+    if (a === 'choose' && sel) pickFile([...path, sel]);
     if (a === 'extract' && sel) {
       zipOps.extract(path, sel).then(r => {
         if (!r.ok) return toast(r.error);
