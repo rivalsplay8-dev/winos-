@@ -12,7 +12,7 @@
     size: [860, 600],
     mem: 180,
     single: true,
-    render(body) {
+    render(body, api) {
       body.innerHTML = `
         <div style="display:flex;gap:8px;align-items:center;padding:8px">
           <button data-pick>Choose program...</button>
@@ -37,10 +37,8 @@
         if (m.type === 'closed') { running = false; st.textContent = 'Program closed'; }
       });
 
-      body.querySelector('[data-pick]').onclick = async () => {
-        if (!inApp()) return toast('Run inside WinOS works in the desktop app on Windows.');
-        const file = await window.winos.embedPick();
-        if (!file) return;
+      // Asks for the password, then starts the program inside this window
+      const startFile = async file => {
         const name = file.split(/[\\/]/).pop();
         if (!(await askPassword(`Enter your password to run ${name} inside WinOS.`, 'Run program'))) return;
         st.textContent = 'Starting...';
@@ -50,6 +48,15 @@
         st.textContent = `Running ${name} inside WinOS`;
         place();
       };
+
+      body.querySelector('[data-pick]').onclick = async () => {
+        if (!inApp()) return toast('Run inside WinOS works in the desktop app on Windows.');
+        const file = await window.winos.embedPick();
+        if (file) startFile(file);
+      };
+
+      // Opened by double-clicking a program in File Explorer
+      if (api && api.data && api.data.exe) startFile(api.data.exe);
 
       body.querySelector('[data-stop]').onclick = async () => {
         if (!running) return;

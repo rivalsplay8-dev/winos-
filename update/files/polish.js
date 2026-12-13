@@ -522,8 +522,12 @@
     const name = p[p.length - 1];
     // Programs stored in WinOS are not real files on this PC, so they cannot be started here
     if (/\.exe$/i.test(name)) {
-      toast('Programs from your PC start in Run inside WinOS or Game Library.');
-      return openApp('embed');
+      if (!window.winos || !window.winos.runExe) return showMessage('Cannot run ' + name, 'Programs only run in the WinOS desktop app (npm start), not in a regular browser.');
+      if ([...wins.values()].some(w => w.app === 'embed')) return toast('Close the program running in Run inside WinOS first.');
+      const dataUrl = await K.fs.read(node);
+      const r = await window.winos.runExe(name, dataUrl);
+      if (!r.ok) { if (r.error !== 'Cancelled') showMessage('Cannot run ' + name, r.error); return; }
+      return openApp('embed', { exe: r.path });
     }
     if (!node || node.type !== 'file' || SAFE_FILE.test(name)) return _openFileNow(p);
     const ok = await askPassword(`"${name}" is not a picture, video or text file, so it could run code on your PC. Enter your WinOS password to open it anyway.`, 'Open this file?');

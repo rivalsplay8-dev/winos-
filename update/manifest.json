@@ -1,6 +1,6 @@
 {
-  "version": "1.1.6",
-  "published": "2026-12-13T15:42:04.116Z",
+  "version": "1.1.7",
+  "published": "2026-12-13T15:47:29.478Z",
   "files": [
     {
       "path": "ai/win-ai.html",
@@ -24,8 +24,8 @@
     },
     {
       "path": "embed.js",
-      "sha256": "be8d1e0b46789d2ecfd3083d3967817f1e4aeafb84f949e348209f7b6d87e8c2",
-      "size": 2725
+      "sha256": "dc339ddba472cab4216b9dd9e4c9fffc0bc930cf08ed9162955becd28dd01a97",
+      "size": 2994
     },
     {
       "path": "emulator.js",
@@ -69,8 +69,8 @@
     },
     {
       "path": "polish.js",
-      "sha256": "1fce7b70741c65954d0f931d7259832436e6798c4c9beb95c2576a0743c97100",
-      "size": 31669
+      "sha256": "93bd01468818dd6df3fef7bac1a097f73dc0f6186098e0d9d76dd932ad58b346",
+      "size": 32115
     },
     {
       "path": "profiles.js",
