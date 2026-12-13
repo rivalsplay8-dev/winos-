@@ -31,7 +31,10 @@ if (!pkg.winos || !pkg.winos.updateUrl || /YOUR-/.test(pkg.winos.updateUrl)) {
 
 // Only web files are published. Engine files, binaries and the app's own scripts are left out.
 const WEB = /\.(html|js|css|svg|png|json|txt|ico)$/i;
-const SKIP = new Set(['main.js', 'preload.js', 'package.json', 'package-lock.json', 'updater.js']);
+// api.txt and publish.js are never published: api.txt holds secret keys, and publish.js is a script.
+const SKIP = new Set(['main.js', 'preload.js', 'package.json', 'package-lock.json', 'updater.js', 'api.txt', 'publish.js']);
+// Stops the publish if any file contains an API key, so keys can never go public with an update
+const SECRET = /gsk_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}|sk-proj-[A-Za-z0-9_-]{20,}/;
 function collect() {
   const out = [];
   for (const f of fs.readdirSync(root)) {
@@ -52,6 +55,10 @@ const outDir = path.join(root, 'update');
 fs.rmSync(outDir, { recursive: true, force: true });
 const files = collect().map(rel => {
   const data = fs.readFileSync(path.join(root, rel));
+  if (SECRET.test(data.toString('utf8'))) {
+    console.error(`Stopped: ${rel} contains an API key. Remove the key from that file, then publish again.`);
+    process.exit(1);
+  }
   const dest = path.join(outDir, 'files', rel);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, data);

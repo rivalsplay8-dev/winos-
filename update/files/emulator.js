@@ -15,10 +15,17 @@ const EMU_MAX_IMAGE = 1.5 * 1024 * 1024 * 1024;
 
 // ---------- storage: IndexedDB, so large images and states survive restarts ----------
 let emuDbPromise = null;
+function emuDbName() {
+  try {
+    const id = localStorage.getItem('winos-active-profile');
+    return id && id !== 'default' ? 'winos-emulator-' + id : 'winos-emulator';
+  } catch { return 'winos-emulator'; }
+}
 function emuDb() {
   if (!emuDbPromise) {
     emuDbPromise = new Promise((res, rej) => {
-      const r = indexedDB.open('winos-emulator', 1);
+      // Each profile has its own emulator disk images
+      const r = indexedDB.open(emuDbName(), 1);
       r.onupgradeneeded = () => {
         r.result.createObjectStore('images');
         r.result.createObjectStore('states');

@@ -8,6 +8,7 @@
   const ACTIVE = 'winos-active-profile';
   const LIST = 'winos-profiles';
   const MAX = 2;
+  const PENDING = 'winos-pending-db-delete';
 
   const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const write = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
@@ -59,11 +60,39 @@
     const id = current();
     if (!confirm(`Delete the profile "${nameOf(id)}"? Its desktop, files and settings will be removed.`)) return;
     K.wipe();                       // removes this profile's saved data and stops it being saved again
+    markDelete(filesDbFor(id), emuDbFor(id));  // its files are removed on the next start
     const rest = l.filter(p => p.id !== id);
     write(LIST, JSON.stringify(rest));
     try { localStorage.removeItem(keyFor(id)); } catch {}
     write(ACTIVE, rest[0].id);
     location.reload();
+  }
+
+  // Database names for each profile (the default profile keeps the original names)
+  const filesDbFor = id => (id === 'default' ? 'winos-files' : 'winos-files-' + id);
+  const emuDbFor = id => (id === 'default' ? 'winos-emulator' : 'winos-emulator-' + id);
+
+  function pendingList() {
+    try { const p = JSON.parse(read(PENDING) || '[]'); return Array.isArray(p) ? p : []; } catch { return []; }
+  }
+  function markDelete(...names) {
+    write(PENDING, JSON.stringify([...new Set([...pendingList(), ...names])]));
+  }
+  function forget(name) {
+    write(PENDING, JSON.stringify(pendingList().filter(n => n !== name)));
+  }
+
+  // Runs after a restart, so the deleted profile's databases are not open any more.
+  // Databases still in use are never touched. A database that is blocked is tried again next start.
+  function clearPending() {
+    const active = [filesDbFor(current()), emuDbFor(current())];
+    for (const name of pendingList()) {
+      if (active.includes(name)) continue;
+      try {
+        const req = indexedDB.deleteDatabase(name);
+        req.onsuccess = () => forget(name);
+      } catch {}
+    }
   }
 
   function render() {
@@ -130,5 +159,6 @@
     new MutationObserver(() => { if (!lock.classList.contains('hidden')) render(); })
       .observe(lock, { attributes: true, attributeFilter: ['class'] });
   }
+  clearPending();
   render();
 })();

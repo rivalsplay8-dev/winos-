@@ -1,6 +1,6 @@
 {
-  "version": "1.0.7",
-  "published": "2026-12-13T06:37:14.070Z",
+  "version": "1.0.8",
+  "published": "2026-12-13T07:26:19.817Z",
   "files": [
     {
       "path": "ai/win-ai.html",
@@ -24,8 +24,8 @@
     },
     {
       "path": "emulator.js",
-      "sha256": "cf5631da801cb9f5b3c2dbbf2ef3c53a9f3f0111375ad3f49223aecc6d3f2551",
-      "size": 12538
+      "sha256": "da46a0d44624b5a23ffd3a80928db98aba3b0a59aac8945e2ce5b7b709328af9",
+      "size": 12800
     },
     {
       "path": "features.js",
@@ -49,8 +49,8 @@
     },
     {
       "path": "kernel.js",
-      "sha256": "c0768d94d33677cb2bf577c7b0a86ab61235a3054a6859652105980373326136",
-      "size": 19667
+      "sha256": "f4f9a87f689e7c77c85d860fd87acdf7cb93e19768d3c652984ee29d0dadc05a",
+      "size": 19982
     },
     {
       "path": "media.js",
@@ -64,13 +64,13 @@
     },
     {
       "path": "profiles.js",
-      "sha256": "1805df7d57bacad268dec0190237491963b41e1f0ddb1aad969a90ba9b6592a0",
-      "size": 5145
+      "sha256": "e3e92a62ebb895b0a46fb7ba36e01dc262bcc5051c7204c82aea2317addc6536",
+      "size": 6422
     },
     {
       "path": "publish.js",
-      "sha256": "257219346668a6b11452f803971c14a467da27c4e0b3f70ed4d41ec8cb90c5c3",
-      "size": 3874
+      "sha256": "4cdca01f01e56acd10e39e3aecb18c194bb86588d970938da81544064aad5375",
+      "size": 4365
     },
     {
       "path": "shell.js",

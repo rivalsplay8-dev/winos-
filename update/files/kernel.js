@@ -20,6 +20,13 @@ const K = (() => {
       return id && id !== 'default' ? 'winos-p-' + id : 'winos';
     } catch { return 'winos'; }
   })();
+  // Files for each profile live in their own database, so deleting a profile can remove them all
+  const FILES_DB = (() => {
+    try {
+      const id = localStorage.getItem('winos-active-profile');
+      return id && id !== 'default' ? 'winos-files-' + id : 'winos-files';
+    } catch { return 'winos-files'; }
+  })();
   const VERSION = (window.winos && window.winos.version) || '1.0.0';
   const RAM_MB = 8192;
   const BASE_MB = 1400;
@@ -95,7 +102,7 @@ const K = (() => {
   // ---------- large file storage (IndexedDB, so photos and videos are not limited by localStorage) ----------
   let blobDb = null;
   const blobDbOpen = () => blobDb ??= new Promise((res, rej) => {
-    const r = indexedDB.open('winos-files', 1);
+    const r = indexedDB.open(FILES_DB, 1);
     r.onupgradeneeded = () => r.result.createObjectStore('blobs');
     r.onsuccess = () => res(r.result);
     r.onerror = () => { blobDb = null; rej(r.error || new Error('File storage is unavailable')); };
