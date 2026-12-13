@@ -1,6 +1,6 @@
 {
   "version": "1.0.9",
-  "published": "2026-12-13T09:54:17.527Z",
+  "published": "2026-12-13T09:55:42.373Z",
   "files": [
     {
       "path": "ai/win-ai.html",
@@ -111,6 +111,11 @@
       "path": "update102.js",
       "sha256": "49a156b710abbc9da34a86e97984600428f89b332b62ceff75aa3419d7adb57e",
       "size": 34807
+    },
+    {
+      "path": "winos updater.txt",
+      "sha256": "373b73c53e8b33586ea5c0baf0f9c1d355dfb37f5c5e454ff1a70703fd66d3fa",
+      "size": 62
     }
   ]
 }
