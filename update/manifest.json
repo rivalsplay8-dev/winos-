@@ -1,6 +1,6 @@
 {
-  "version": "1.0.5",
-  "published": "2026-12-12T20:28:42.283Z",
+  "version": "1.0.6",
+  "published": "2026-12-13T06:24:43.182Z",
   "files": [
     {
       "path": "ai/win-ai.html",
@@ -94,8 +94,8 @@
     },
     {
       "path": "ui2.js",
-      "sha256": "a286c432f54af40127a11a83f9f34ac5bf45b97d04ce1992ff242610b392cba8",
-      "size": 2926
+      "sha256": "dc93d89519084c9b7192abf1a02498bf6f28bfe2480372a94d4c2626a1ef5b9c",
+      "size": 3669
     },
     {
       "path": "update102.js",

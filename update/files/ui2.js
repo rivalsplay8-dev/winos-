@@ -48,10 +48,28 @@
 
   /* ---- Accent highlights ---- */
   #taskItems .tbtn.active,#taskItems > .on{box-shadow:inset 0 -2px 0 var(--accent)}
+
+  /* ---- Smooth mode: no animations or blur on slower computers ---- */
+  body.calm .win,body.calm #start{animation:none!important}
+  body.calm .win{box-shadow:0 4px 14px rgba(0,0,0,.3)}
+  body.calm #taskbar,body.calm #start{transition:none}
   `;
 
   const style = document.createElement('style');
   style.id = 'winos-look-1-1';
   style.textContent = css;
   document.head.appendChild(style);
+
+  // On slower computers, turn on Smooth mode (Reduce transparency) the first time WinOS starts.
+  // If you change the setting yourself, your choice is kept.
+  try {
+    const s = K.s.settings;
+    const weak = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+                 (navigator.deviceMemory && navigator.deviceMemory <= 4);
+    if (s.calm === undefined && weak) {
+      s.calm = true;
+      document.body.classList.add('calm');
+      K.save();
+    }
+  } catch {}
 })();
