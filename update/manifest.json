@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "published": "2026-12-13T11:00:29.668Z",
+  "version": "1.1.1",
+  "published": "2026-12-13T11:38:02.964Z",
   "files": [
     {
       "path": "ai/win-ai.html",
@@ -49,8 +49,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "e50a31cb16742a782a5143312caada05611b629c673fcc1f63cfaa4ee0e2ca85",
-      "size": 21817
+      "sha256": "6dfee4a15affc8018d12e6a6fdf02e206cebc4dd55ce9123b94d5196e8b9c432",
+      "size": 21854
     },
     {
       "path": "kernel.js",
@@ -94,8 +94,8 @@
     },
     {
       "path": "sw.js",
-      "sha256": "2444e0f118e53fe3871632b05a7a4377659a973cf64fa765d1b649e4e05918fc",
-      "size": 1228
+      "sha256": "be21effe42002be23af599bf44c548fe839d1a897894d0db853b0bb997fb2d06",
+      "size": 1244
     },
     {
       "path": "system.js",
@@ -111,6 +111,11 @@
       "path": "update102.js",
       "sha256": "49a156b710abbc9da34a86e97984600428f89b332b62ceff75aa3419d7adb57e",
       "size": 34807
+    },
+    {
+      "path": "updnotify.js",
+      "sha256": "a161027694bc239ed7f7811c881929509eb1b7cf446c86c63e2a3c61374168d8",
+      "size": 740
     },
     {
       "path": "winos updater.txt",
