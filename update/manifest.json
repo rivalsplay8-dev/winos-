@@ -1,6 +1,6 @@
 {
-  "version": "1.2.6",
-  "published": "2026-12-13T18:24:20.441Z",
+  "version": "1.2.7",
+  "published": "2026-12-13T22:18:57.058Z",
   "files": [
     {
       "path": "ai/win-ai.html",
@@ -34,8 +34,8 @@
     },
     {
       "path": "explorer-plus.js",
-      "sha256": "ee7ec5437c65bfa16b1770d7c08d69fded5a21a00667dc7a1dbd7bf65c8504da",
-      "size": 6972
+      "sha256": "4746fba3bb924b343ae0714bb9e93858c36c1010b4d8b1ca2ed2a9d68320690f",
+      "size": 12383
     },
     {
       "path": "features.js",
