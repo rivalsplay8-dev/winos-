@@ -520,6 +520,11 @@
   window.openFile = async function (p) {
     const node = K.fs.get(p);
     const name = p[p.length - 1];
+    // Programs stored in WinOS are not real files on this PC, so they cannot be started here
+    if (/\.exe$/i.test(name)) {
+      toast('Programs from your PC start in Run inside WinOS or Game Library.');
+      return openApp('embed');
+    }
     if (!node || node.type !== 'file' || SAFE_FILE.test(name)) return _openFileNow(p);
     const ok = await askPassword(`"${name}" is not a picture, video or text file, so it could run code on your PC. Enter your WinOS password to open it anyway.`, 'Open this file?');
     if (ok) return _openFileNow(p);

@@ -1,6 +1,6 @@
 {
-  "version": "1.1.2",
-  "published": "2026-12-13T12:29:04.441Z",
+  "version": "1.1.3",
+  "published": "2026-12-13T12:42:58.980Z",
   "files": [
     {
       "path": "ai/win-ai.html",
@@ -69,8 +69,8 @@
     },
     {
       "path": "polish.js",
-      "sha256": "e23bde3ef337aa4526cab585763f9b56dae00dd7db66569a36e78d4af547fffd",
-      "size": 31425
+      "sha256": "1fce7b70741c65954d0f931d7259832436e6798c4c9beb95c2576a0743c97100",
+      "size": 31669
     },
     {
       "path": "profiles.js",
