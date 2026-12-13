@@ -42,6 +42,30 @@
     switchTo(id);
   }
 
+  function showErr(msg) {
+    const e = document.getElementById('lErr');
+    if (e) e.textContent = msg;
+  }
+
+  // Deletes the profile that is signed in. Needs its password (type it in the box above).
+  async function deleteActive() {
+    const l = list();
+    if (l.length < 2) return showErr('You need at least one profile.');
+    const pw = (document.getElementById('lPass') || {}).value || '';
+    if (!pw) return showErr("Type this profile's password in the box above, then click Delete this profile.");
+    let ok = false;
+    try { ok = await K.auth.check(pw); } catch {}
+    if (!ok) return showErr('Wrong password for this profile.');
+    const id = current();
+    if (!confirm(`Delete the profile "${nameOf(id)}"? Its desktop, files and settings will be removed.`)) return;
+    K.wipe();                       // removes this profile's saved data and stops it being saved again
+    const rest = l.filter(p => p.id !== id);
+    write(LIST, JSON.stringify(rest));
+    try { localStorage.removeItem(keyFor(id)); } catch {}
+    write(ACTIVE, rest[0].id);
+    location.reload();
+  }
+
   function render() {
     const lock = document.getElementById('lock');
     if (!lock) return;
@@ -53,6 +77,7 @@
         const b = e.target.closest('button');
         if (!b) return;
         if (b.dataset.addprof !== undefined) return addProfile();
+        if (b.dataset.delprof !== undefined) return deleteActive();
         if (b.dataset.prof && b.dataset.prof !== current()) switchTo(b.dataset.prof);
       });
       lock.appendChild(strip);
@@ -76,6 +101,12 @@
       add.dataset.addprof = '';
       add.textContent = '+ Add profile';
       strip.appendChild(add);
+    }
+    if (all.length >= 2) {
+      const del = document.createElement('button');
+      del.dataset.delprof = '';
+      del.textContent = 'Delete this profile';
+      strip.appendChild(del);
     }
   }
 
