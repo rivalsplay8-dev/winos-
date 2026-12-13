@@ -535,6 +535,9 @@
     toast('Opening cancelled');
   };
 
+  // Other files (embed.js, Run inside WinOS) use the same password box
+  window.askPassword = askPassword;
+
   // ---------- 8: download scanning (ClamAV in Ubuntu when installed, basic name check otherwise) ----------
   const DANGER_EXT = /\.(exe|msi|bat|cmd|com|scr|pif|ps1|vbs|vbe|js|jse|wsf|wsh|hta|lnk|jar|dll|reg|cpl|msp|apk|sh|app|dmg|iso|img)$/i;
   const DOUBLE_EXT = /\.(pdf|docx?|xlsx?|pptx?|jpe?g|png|gif|txt|mp4|mp3|zip)\.(exe|scr|bat|cmd|com|js|vbs|ps1|hta|lnk|jar|msi)$/i;

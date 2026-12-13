@@ -46,13 +46,21 @@
           st.textContent = 'Update needed';
           return toast('Copy the newest preload.js into your WinOS folder and restart WinOS.');
         }
-        if (!(await askPassword(`Enter your password to run ${name} inside WinOS.`, 'Run program'))) return;
+        st.textContent = 'Waiting for your password...';
+        let ok = false;
+        try { ok = await askPassword(`Enter your password to run ${name} inside WinOS.`, 'Run program'); }
+        catch (err) { st.textContent = 'Password box error: ' + (err && err.message ? err.message : err); return; }
+        if (!ok) { st.textContent = 'Cancelled. No program open'; return; }
         st.textContent = 'Starting... (this can take up to 30 seconds)';
-        const r = await window.winos.embedStart(file);
-        if (!r.ok) { st.textContent = 'Could not start: ' + (r.reason || 'unknown error'); return toast(r.reason || 'Could not start the program.'); }
-        running = true;
-        st.textContent = `Running ${name} inside WinOS`;
-        place();
+        try {
+          const r = await window.winos.embedStart(file);
+          if (!r.ok) { st.textContent = 'Could not start: ' + (r.reason || 'unknown error'); return toast(r.reason || 'Could not start the program.'); }
+          running = true;
+          st.textContent = `Running ${name} inside WinOS`;
+          place();
+        } catch (err) {
+          st.textContent = 'Start error: ' + (err && err.message ? err.message : err);
+        }
       };
 
       // Opens WinOS File Explorer so the user can pick a program. Programs are copied to the
@@ -64,10 +72,15 @@
           filter: /\.exe$/i,
           onPick: async p => {
             const name = p[p.length - 1];
-            const dataUrl = await K.fs.read(K.fs.get(p));
-            const r = await window.winos.runExe(name, dataUrl);
-            if (!r.ok) { if (r.error !== 'Cancelled') toast(r.error); return; }
-            startFile(r.path);
+            try {
+              st.textContent = `Preparing ${name}...`;
+              const dataUrl = await K.fs.read(K.fs.get(p));
+              const r = await window.winos.runExe(name, dataUrl);
+              if (!r.ok) { st.textContent = r.error === 'Cancelled' ? 'No program open' : 'Could not prepare: ' + r.error; return; }
+              startFile(r.path);
+            } catch (err) {
+              st.textContent = 'Error: ' + (err && err.message ? err.message : err);
+            }
           }
         });
       };
