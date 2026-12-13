@@ -1,6 +1,6 @@
 {
-  "version": "1.0.8",
-  "published": "2026-12-13T07:41:39.923Z",
+  "version": "1.0.9",
+  "published": "2026-12-13T09:54:17.527Z",
   "files": [
     {
       "path": "ai/win-ai.html",
@@ -49,8 +49,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "2ca620528e41feaa66435eab6b151ad22153b2c47d574897c7866a0abd9e1178",
-      "size": 21750
+      "sha256": "f54d89f82aba4bf99169777ad1cc7712145e7452afc6564e10aeaae2ab4dd72e",
+      "size": 21784
     },
     {
       "path": "kernel.js",
@@ -78,6 +78,11 @@
       "size": 4365
     },
     {
+      "path": "setup2.js",
+      "sha256": "c473151e9aaac0cd44e555d4e22d97dd4643fb624880192ad521bbc610de2792",
+      "size": 8311
+    },
+    {
       "path": "shell.js",
       "sha256": "b5b310671e61801f98c87390574a851822099b5923039534de5035d8a46096ff",
       "size": 24425
@@ -89,8 +94,8 @@
     },
     {
       "path": "sw.js",
-      "sha256": "f0a00d5710c6cd5410299944b2af190234ce295901d741fed087e500099c0343",
-      "size": 1203
+      "sha256": "c38a2cd388ae5202915cc5d98e96a96f100993062cb6533b162d896301d5cbe7",
+      "size": 1216
     },
     {
       "path": "system.js",
