@@ -27,6 +27,7 @@
 
       const place = () => {
         const r = area.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) return;   // hidden or minimised: nothing to place
         window.winos.embedMove({ x: r.left, y: r.top, w: r.width, h: r.height });
       };
 
@@ -40,10 +41,15 @@
       // Asks for the password, then starts the program inside this window
       const startFile = async file => {
         const name = file.split(/[\\/]/).pop();
+        if (running) return toast('A program is already running here. Close it first.');
+        if (!window.winos.embedStart || !window.winos.runExe) {
+          st.textContent = 'Update needed';
+          return toast('Copy the newest preload.js into your WinOS folder and restart WinOS.');
+        }
         if (!(await askPassword(`Enter your password to run ${name} inside WinOS.`, 'Run program'))) return;
-        st.textContent = 'Starting...';
+        st.textContent = 'Starting... (this can take up to 30 seconds)';
         const r = await window.winos.embedStart(file);
-        if (!r.ok) { st.textContent = 'Could not start'; return toast(r.reason); }
+        if (!r.ok) { st.textContent = 'Could not start: ' + (r.reason || 'unknown error'); return toast(r.reason || 'Could not start the program.'); }
         running = true;
         st.textContent = `Running ${name} inside WinOS`;
         place();
