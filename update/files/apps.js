@@ -40,12 +40,16 @@ function openFile(p) {
 // ---------- File Explorer ----------
 function renderExplorer(body, api) {
   let path = (api.data.path || ['Documents']).slice();
+  let sel = null;   // the file or folder the user last clicked
   body.innerHTML = `<div class="toolbar">
       <button class="ib" data-a="up" title="Up">${ICON('up', 16)}</button>
       <input class="addr" readonly>
       <select class="sortsel" title="Sort order"><option value="name" ${K.s.settings.explorerSort !== 'type' ? 'selected' : ''}>Sort: name</option><option value="type" ${K.s.settings.explorerSort === 'type' ? 'selected' : ''}>Sort: type</option></select>
       <button data-a="newdir">${ICON('plus', 14)} Folder</button>
       <button data-a="newfile">${ICON('plus', 14)} Text file</button>
+      <button data-a="import">${ICON('plus', 14)} Import files</button>
+      <button data-a="extract" hidden>${ICON('plus', 14)} Extract all</button>
+      <input type="file" class="imp" multiple hidden>
     </div>
     <div class="list"></div><div class="status"></div>`;
   const addr = $a('.addr', body), list = $a('.list', body), status = $a('.status', body);
@@ -73,7 +77,24 @@ function renderExplorer(body, api) {
         <span class="nm">${escA(name)}</span>
         <span class="ty">${node.type === 'dir' ? 'File folder' : (node.mime || 'File')}</span>
         <button class="del" title="Delete">${ICON('recycle', 14)}</button>`;
-      row.ondblclick = () => node.type === 'dir' ? go([...path, name]) : openFile([...path, name]);
+      row.classList.toggle('sel', sel === name);
+      row.onclick = e => {
+        if (e.target.closest('.del')) return;
+        sel = name;
+        list.querySelectorAll('.row.sel').forEach(r => r.classList.remove('sel'));
+        row.classList.add('sel');
+        body.querySelector('[data-a="extract"]').hidden = !/\.zip$/i.test(name) || node.type === 'dir';
+      };
+      row.ondblclick = async () => {
+        if (node.type === 'dir') return go([...path, name]);
+        if (/\.zip$/i.test(name)) {
+          const r = await zipOps.openZip(path, name);
+          if (!r.ok) return toast(r.error);
+          toast(r.files !== undefined ? `Extracted ${r.files} file(s) from ${name}` : `Opened ${name}`);
+          return go([...path, r.folder]);
+        }
+        openFile([...path, name]);
+      };
       row.querySelector('.del').onclick = e => {
         e.stopPropagation();
         const r = K.fs.remove([...path, name]);
@@ -81,11 +102,20 @@ function renderExplorer(body, api) {
       };
       list.appendChild(row);
     }
+    if (sel && !dir.children[sel]) sel = null;
+    body.querySelector('[data-a="extract"]').hidden = !(sel && /\.zip$/i.test(sel) && dir.children[sel].type === 'file');
     const locked = !K.fs.canWrite(path) ? '   Protected system folder (read-only)' : '';
     status.textContent = `${names.length} item(s)${locked}`;
   }
   body.addEventListener('change', e => {
     if (e.target.classList.contains('sortsel')) { K.s.settings.explorerSort = e.target.value; K.save(); refresh(); }
+    if (e.target.classList.contains('imp') && e.target.files.length) {
+      zipOps.importFiles(path, e.target.files).then(n => {
+        e.target.value = '';
+        if (n) toast(`Added ${n} file(s)`);
+        refresh();
+      });
+    }
   });
   function go(p) { path = p; refresh(); }
   api.refresh = refresh;
@@ -93,6 +123,14 @@ function renderExplorer(body, api) {
   body.onclick = e => {
     const a = e.target.closest('[data-a]')?.dataset.a;
     if (a === 'up' && path.length) go(path.slice(0, -1));
+    if (a === 'import') body.querySelector('.imp').click();
+    if (a === 'extract' && sel) {
+      zipOps.extract(path, sel).then(r => {
+        if (!r.ok) return toast(r.error);
+        toast(`Extracted ${r.files} file(s) into "${r.folder}"${r.failed ? ` (${r.failed} skipped)` : ''}`);
+        refresh();
+      });
+    }
     if (a === 'newdir' || a === 'newfile') {
       const isDir = a === 'newdir';
       if (!K.fs.canWrite(path)) return toast('Access denied. This folder is protected.');

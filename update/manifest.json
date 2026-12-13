@@ -1,6 +1,6 @@
 {
-  "version": "1.1.5",
-  "published": "2026-12-13T13:35:54.856Z",
+  "version": "1.0.9",
+  "published": "2026-12-13T15:38:44.577Z",
   "files": [
     {
       "path": "ai/win-ai.html",
@@ -9,8 +9,8 @@
     },
     {
       "path": "apps.js",
-      "sha256": "b4248d3c982a0cdd1e342d9d9248a6f779b42758aa8196a8b1277d74e2ed2475",
-      "size": 38375
+      "sha256": "2d8d29e62e1642be325ac23bdb23f7f13600881d5cddc5f7562e38f4caeaf2b3",
+      "size": 40080
     },
     {
       "path": "cast-viewer.html",
@@ -54,8 +54,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "33d6fed7ae58836ffd092a2c47d1c75b0d79e3e5f6ed26bb610e94499e6416f6",
-      "size": 21887
+      "sha256": "b0679003c0f19e556b50c61762e0113a9cf1fbbff9a450f8f3f20e1993761b1d",
+      "size": 21921
     },
     {
       "path": "kernel.js",
@@ -78,11 +78,6 @@
       "size": 6422
     },
     {
-      "path": "publish.js",
-      "sha256": "4cdca01f01e56acd10e39e3aecb18c194bb86588d970938da81544064aad5375",
-      "size": 4365
-    },
-    {
       "path": "setup2.js",
       "sha256": "c473151e9aaac0cd44e555d4e22d97dd4643fb624880192ad521bbc610de2792",
       "size": 8311
@@ -99,8 +94,8 @@
     },
     {
       "path": "sw.js",
-      "sha256": "0dc6d3ae352ed2b23dc9c5572a4a79b87a04b7ea1d299b886997ffeeb61445e4",
-      "size": 1256
+      "sha256": "02e9d7aa2e3f8af7bc3de854158157c541a1c27a0f595634e3230497b0abb8f2",
+      "size": 1269
     },
     {
       "path": "system.js",
@@ -123,14 +118,14 @@
       "size": 740
     },
     {
-      "path": "winos updater.txt",
-      "sha256": "373b73c53e8b33586ea5c0baf0f9c1d355dfb37f5c5e454ff1a70703fd66d3fa",
-      "size": 62
-    },
-    {
       "path": "winui.js",
       "sha256": "39a2fc81bb14a34d6e22fd0c06a24334adeeb0128ea1d4956e1939a45e0232b5",
       "size": 3819
+    },
+    {
+      "path": "zipper.js",
+      "sha256": "369c8df669f73bc6f6b4ba0dff72e661eb9eff3a4af9511934de43aeedde3953",
+      "size": 5967
     }
   ]
 }
