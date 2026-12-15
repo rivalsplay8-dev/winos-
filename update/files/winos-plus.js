@@ -1,20 +1,14 @@
 // ============================================================
-// WinOS extras, batch 2 (features 1-12, 15, 16, 19):
-//  1 Taskbar at top or bottom          9  Wallpapers: pick one or a slideshow
-//  2 Window opacity (title-bar menu)  10  Focus timer (Pomodoro)
-//  3 Always on top (title-bar menu)   11  Screen time (per app, per day)
-//  4 Snap presets (title-bar menu)    12  Undo: delete, move, rename, copy/paste (Ctrl+Z)
-//  5 Workspaces (save and reopen)     15  Converter: length, weight, temperature, currency
-//  6 Desktop clock widget             16  Clipboard history (pin items, kept after restart)
-//  7 Hot corners                      19  Window peek (hover a taskbar button)
-//  8 Quick actions panel (tray button)
-// Loaded after explorer-plus.js. Everything is per computer, not per profile.
+// WinOS extras: window menus, workspaces, focus timer, screen time, undo, converter,
+// clipboard history, window peek, desktop clock, night light, brightness, hot corners,
+// and taskbar position. Most of these are set in Settings > Look and tools.
+// Everything is kept per computer, not per profile. Loaded after explorer-plus.js.
 // ============================================================
 (() => {
   const KEY = 'winos-plus';
   const ST_KEY = 'winos-screentime';
   const DEF = { tbTop: false, night: false, dim: 100, clock: false, corners: true,
-    wall: { mode: 'default', idx: 0 }, workspaces: {}, clips: [], timer: { mins: 25 }, rates: null };
+    workspaces: {}, clips: [], timer: { mins: 25 }, rates: null };
   let P = Object.assign({}, DEF);
   try { P = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
   const saveP = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
@@ -28,33 +22,26 @@
       backdrop-filter:blur(12px);color:#fff;text-align:right;font-family:"Segoe UI",sans-serif;pointer-events:none}
     .wp-clock .t{font-size:44px;font-weight:300;line-height:1}
     .wp-clock .d{font-size:13px;opacity:.85;margin-top:4px}
-    .wp-pop{position:fixed;z-index:9500;background:#262626;color:#fff;border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.45);
+    .wp-pop{position:fixed;z-index:9500;background:#1f1f1f;color:#fff;border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.45);
       font:13px "Segoe UI",sans-serif;width:320px;max-height:70vh;overflow:auto}
     .wp-pop .wp-h{font-weight:600;font-size:14px;margin-bottom:8px}
-    .wp-pop button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:7px 8px;border-radius:6px;cursor:pointer;font:inherit}
-    .wp-pop button:hover{background:rgba(255,255,255,.1)}
-    .wp-pop .wp-row{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;gap:10px}
-    .wp-pop .wp-sep{border-top:1px solid rgba(255,255,255,.12);margin:8px 0}
-    .wp-tg{width:44px!important;height:24px;border-radius:12px;background:#555!important;position:relative;padding:0!important;display:inline-block!important;width:auto!important}
-    .wp-tg.on{background:#0078d4!important}
-    .wp-tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
-    .wp-tg.on::after{left:23px}
-    .wp-timer{position:fixed;right:24px;bottom:70px;z-index:9400;padding:14px;border-radius:14px;background:#1f1f1f;color:#fff;
+    .wp-timer{position:fixed;right:24px;bottom:84px;z-index:9400;padding:14px;border-radius:14px;background:#1f1f1f;color:#fff;
       box-shadow:0 8px 24px rgba(0,0,0,.4);font-family:"Segoe UI",sans-serif;min-width:230px}
     .wp-timer .t{font-size:34px;font-variant-numeric:tabular-nums;margin-bottom:8px}
-    .wp-timer button{background:#333;color:#fff;border:0;border-radius:6px;padding:6px 10px;margin:2px;cursor:pointer;font:inherit}
-    .wp-timer button:hover{background:#444}
+    .wp-timer button{background:#2a2a2a;color:#fff;border:0;border-radius:6px;padding:6px 10px;margin:2px;cursor:pointer;font:inherit}
+    .wp-timer button:hover{background:#3a3a3a}
     .wp-peek{position:fixed;z-index:9600;width:240px;padding:8px;border-radius:10px;background:rgba(30,30,30,.94);color:#fff;
       box-shadow:0 8px 24px rgba(0,0,0,.4);font:12px "Segoe UI",sans-serif;pointer-events:none}
     .wp-peek .pv{width:224px;height:126px;overflow:hidden;border-radius:6px;position:relative;background:#000;margin-top:6px}
-    .wp-bar{height:8px;border-radius:4px;background:#0078d4;margin-top:4px}
+    .wp-bar{height:8px;border-radius:4px;background:#bdbdbd;margin-top:4px}
+    .wp-row{display:flex;align-items:center;justify-content:space-between;padding:6px 4px;gap:10px}
     #wpNight{position:fixed;inset:0;z-index:99989;pointer-events:none;background:rgb(255,160,60);mix-blend-mode:multiply;opacity:.25;display:none}
     #wpDim{position:fixed;inset:0;z-index:99990;pointer-events:none;background:#000;opacity:0}
     body.wp-tbtop #taskbar{top:0!important;bottom:auto!important}
     body.wp-tbtop #start{top:52px!important;bottom:auto!important}`;
   document.head.appendChild(css);
 
-  // ---------- overlays: night light, brightness, clock ----------
+  // ---------- overlays: night light, brightness, desktop clock ----------
   const night = document.createElement('div'); night.id = 'wpNight'; document.body.appendChild(night);
   const dim = document.createElement('div'); dim.id = 'wpDim'; document.body.appendChild(dim);
   const clockEl = document.createElement('div');
@@ -69,7 +56,7 @@
   }
   setInterval(tickClock, 1000); tickClock();
 
-  // Applies every saved setting to the screen
+  // Applies every saved look setting to the screen
   function applyAll() {
     document.body.classList.toggle('wp-tbtop', !!P.tbTop);
     night.style.display = P.night ? 'block' : 'none';
@@ -77,88 +64,14 @@
     clockEl.style.display = P.clock ? 'block' : 'none';
     saveP();
   }
-
-  // ---------- 1 taskbar position is handled by applyAll; 8 quick actions panel ----------
-  let qa = null;
-  function closePops() { if (qa) { qa.remove(); qa = null; } }
-  function toggleQA() {
-    if (qa) return closePops();
-    closePops();
-    qa = document.createElement('div');
-    qa.className = 'wp-pop';
-    qa.style.right = '12px'; qa.style.bottom = (document.querySelector('#taskbar') ? document.querySelector('#taskbar').offsetHeight + 10 : 60) + 'px';
-    qa.innerHTML = qaHtml();
-    document.body.appendChild(qa);
-    qa.onclick = onQA;
-    qa.oninput = e => { if (e.target.dataset.k === 'dim') { P.dim = +e.target.value; applyAll(); } };
-  }
-  const tog = (k, label, on) => `<div class="wp-row"><span>${label}</span><button class="wp-tg ${on ? 'on' : ''}" data-tg="${k}"></button></div>`;
-  function qaHtml() {
-    return `<div class="wp-h">Quick actions</div>
-      ${tog('tbTop', 'Taskbar at top', P.tbTop)}
-      ${tog('night', 'Night light', P.night)}
-      <div class="wp-row"><span>Brightness</span><input type="range" min="40" max="100" value="${P.dim}" data-k="dim"></div>
-      ${tog('clock', 'Desktop clock', P.clock)}
-      ${tog('corners', 'Hot corners', P.corners)}
-      <div class="wp-sep"></div>
-      <button data-a="timer">Focus timer</button>
-      <button data-a="screen">Screen time</button>
-      <button data-a="clips">Clipboard history</button>
-      <button data-a="walls">Wallpapers and slideshow</button>
-      <button data-a="converter">Converter</button>
-      <div class="wp-sep"></div>
-      <button data-a="ws-save">Save workspace (all open windows)</button>
-      ${Object.keys(P.workspaces).map(n => `<button data-ws="${esc(n)}">Open workspace: ${esc(n)}</button>`).join('')}`;
-  }
-  function onQA(e) {
-    const tg = e.target.closest('[data-tg]');
-    if (tg) {
-      const k = tg.dataset.tg;
-      P[k] = !P[k];
-      applyAll();
-      qa.innerHTML = qaHtml();
-      return;
-    }
-    const ws = e.target.closest('[data-ws]');
-    if (ws) { closePops(); return openWorkspace(ws.dataset.ws); }
-    const a = e.target.closest('[data-a]');
-    if (!a) return;
-    const act = a.dataset.a;
-    closePops();
-    if (act === 'timer') toggleTimer(true);
-    if (act === 'screen') openApp('screentime');
-    if (act === 'clips') openClips();
-    if (act === 'walls') openWalls();
-    if (act === 'converter') openApp('converter');
-    if (act === 'ws-save') askText('Workspace name', 'Work', n => saveWorkspace(n));
-  }
-  // Click outside a pop-up closes it
-  document.addEventListener('mousedown', e => {
-    if (qa && !qa.contains(e.target) && !e.target.closest('#wpQaBtn')) closePops();
-    if (clipPop && !clipPop.contains(e.target)) { clipPop.remove(); clipPop = null; }
-    if (wallPop && !wallPop.contains(e.target)) { wallPop.remove(); wallPop = null; }
-  }, true);
-
-  // Quick actions button in the tray, before the "Show desktop" button
-  const qaBtn = document.createElement('button');
-  qaBtn.id = 'wpQaBtn';
-  qaBtn.title = 'Quick actions';
-  qaBtn.style.cssText = 'background:none;border:0;color:inherit;cursor:pointer;font-size:12px;padding:0 6px';
-  qaBtn.textContent = '⚡';
-  qaBtn.onclick = toggleQA;
-  const showDesk = document.querySelector('#showDesk');
-  if (showDesk) showDesk.parentElement.insertBefore(qaBtn, showDesk);
-
-  // ---------- 6 clock, 1 taskbar, brightness and night light are applied on start ----------
   applyAll();
 
-  // ---------- 7 hot corners ----------
+  // ---------- hot corners ----------
   let cornerHit = null, cornerTimer = null;
   document.addEventListener('mousemove', e => {
     if (!P.corners || !sessionActive) return;
     const x = e.clientX, y = e.clientY, W = innerWidth, H = innerHeight, m = 2;
-    const c = y <= m && x <= m ? 'tl' : y <= m && x >= W - m ? 'tr'
-      : y >= H - m && x <= m ? 'bl' : y >= H - m && x >= W - m ? 'br' : null;
+    const c = y <= m && x <= m ? 'tl' : y >= H - m && x <= m ? 'bl' : y >= H - m && x >= W - m ? 'br' : null;
     if (c === cornerHit) return;
     clearTimeout(cornerTimer);
     cornerHit = c;
@@ -166,12 +79,11 @@
   });
   function runCorner(c) {
     if (c === 'tl') { const b = $q('#showDesk'); if (b) b.click(); }
-    if (c === 'tr') toggleQA();
     if (c === 'bl') { const b = $q('#startBtn'); if (b) b.click(); }
     if (c === 'br') toggleTimer(true);
   }
 
-  // ---------- 2, 3, 4 title-bar menu: opacity, always on top, snap ----------
+  // ---------- title-bar menu: opacity, always on top, snap ----------
   const taskbarH = () => (document.querySelector('#taskbar') ? document.querySelector('#taskbar').offsetHeight : 48);
   function applyPin(w) { if (w.el.dataset.pin === '1') w.el.style.zIndex = '9000'; }
   function setOp(w, v) { w.el.style.opacity = String(v); w.el.dataset.op = String(v); }
@@ -220,7 +132,7 @@
     ]);
   }, true);
 
-  // ---------- 5 workspaces ----------
+  // ---------- workspaces ----------
   function saveWorkspace(name) {
     if (!name) return;
     const list = [...wins.values()].filter(w => !w.min).map(w => ({
@@ -231,10 +143,11 @@
     P.workspaces[name] = list;
     saveP();
     toast(`Saved workspace "${name}" with ${list.length} window(s)`);
+    refreshSettings();
   }
   function openWorkspace(name) {
     const list = P.workspaces[name];
-    if (!list) return toast('That workspace no longer exists.');
+    if (!list) return toast('Choose a workspace first.');
     for (const it of list) {
       const w = openApp(it.app);
       if (w && w.el) {
@@ -245,7 +158,7 @@
     toast(`Opened workspace "${name}"`);
   }
 
-  // ---------- 10 focus timer ----------
+  // ---------- focus timer ----------
   let timerEl = null, tLeft = P.timer.mins * 60, tRunning = false, tIv = null;
   const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   function updateTimer() { if (timerEl) timerEl.querySelector('.t').textContent = fmt(tLeft); }
@@ -254,7 +167,7 @@
     if (timerEl) return;
     timerEl = document.createElement('div');
     timerEl.className = 'wp-timer';
-    timerEl.innerHTML = `<div class="wp-h" style="font-weight:600;margin-bottom:6px">Focus timer</div><div class="t"></div>
+    timerEl.innerHTML = `<div style="font-weight:600;margin-bottom:6px">Focus timer</div><div class="t"></div>
       <div><button data-c="go">${tRunning ? 'Pause' : 'Start'}</button><button data-c="reset">Reset</button>
       <button data-c="25">25 min</button><button data-c="50">50 min</button><button data-c="close">Close</button></div>`;
     timerEl.onclick = e => {
@@ -287,7 +200,7 @@
     updateTimer();
   }
 
-  // ---------- 11 screen time ----------
+  // ---------- screen time ----------
   function stLoad() { try { return JSON.parse(localStorage.getItem(ST_KEY) || '{}'); } catch (e) { return {}; } }
   setInterval(() => {
     if (!sessionActive || !activeWin || document.hidden) return;
@@ -327,7 +240,7 @@
     }
   };
 
-  // ---------- 12 undo ----------
+  // ---------- undo (Ctrl+Z) ----------
   const undoStack = [];
   let batch = null;
   const pushUndo = (label, fn) => { undoStack.push({ label, fn }); if (undoStack.length > 40) undoStack.shift(); };
@@ -336,7 +249,7 @@
   const oWrite = K.fs.write, oMkdir = K.fs.mkdir, oWriteBig = K.fs.writeBig;
 
   K.fs.remove = function (p) {
-    const name = p[p.length - 1], from = p.slice(0, -1), node = K.fs.get(p);
+    const name = p[p.length - 1], node = K.fs.get(p);
     const r = oRemove.call(K.fs, p);
     if (r && r.ok) pushUndo(`Delete "${name}"`, () => {
       const i = K.s.recycle.findIndex(it => it.name === name && it.node === node);
@@ -380,8 +293,11 @@
 
   document.addEventListener('keydown', e => {
     if (!sessionActive) return;
-    if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.key.toLowerCase() !== 'z') return;
     if (e.target.closest && e.target.closest('input, textarea, [contenteditable]')) return;
+    const k = e.key.toLowerCase();
+    // Ctrl+Shift+V opens clipboard history
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && k === 'v') { e.preventDefault(); return openClips(); }
+    if (!(e.ctrlKey || e.metaKey) || e.shiftKey || k !== 'z') return;
     const item = undoStack.pop();
     if (!item) return;
     e.preventDefault();
@@ -391,7 +307,7 @@
     [...wins.values()].forEach(w => { if (w.refresh) w.refresh(); });
   }, true);
 
-  // ---------- 15 converter ----------
+  // ---------- converter (an app) ----------
   const UNITS = {
     length: { m: 1, km: 1000, cm: 0.01, mm: 0.001, mi: 1609.344, yd: 0.9144, ft: 0.3048, in: 0.0254 },
     weight: { kg: 1, g: 0.001, lb: 0.45359237, oz: 0.0283495 }
@@ -450,7 +366,7 @@
     }
   };
 
-  // ---------- 16 clipboard history ----------
+  // ---------- clipboard history ----------
   function addClip(t) {
     t = String(t || '').trim();
     if (!t) return;
@@ -475,7 +391,7 @@
     if (clipPop) { clipPop.remove(); clipPop = null; return; }
     clipPop = document.createElement('div');
     clipPop.className = 'wp-pop';
-    clipPop.style.right = '12px'; clipPop.style.bottom = '60px';
+    clipPop.style.right = '12px'; clipPop.style.bottom = (taskbarH() + 12) + 'px';
     const draw = () => {
       clipPop.innerHTML = `<div class="wp-h">Clipboard history</div>` + (P.clips.length ? P.clips.map((c, i) => `
         <div class="wp-row" style="align-items:flex-start"><span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer" data-copy="${i}" title="Copy again">${c.pin ? '📌 ' : ''}${esc(c.text.slice(0, 70))}</span>
@@ -499,50 +415,7 @@
     document.body.appendChild(clipPop);
   }
 
-  // ---------- 9 wallpapers and slideshow ----------
-  const GRADS = [
-    'linear-gradient(135deg,#0f2027,#2c5364)',
-    'linear-gradient(135deg,#1a2a6c,#b21f1f,#fdbb2d)',
-    'linear-gradient(135deg,#134e5e,#71b280)',
-    'linear-gradient(135deg,#360033,#0b8793)',
-    'linear-gradient(135deg,#232526,#414345)',
-    'linear-gradient(135deg,#ff9a9e,#fad0c4)'
-  ];
-  let wallPop = null;
-  function applyWall() {
-    const el = document.querySelector('#wallpaper');
-    if (!el) return;
-    el.style.background = P.wall.mode === 'default' ? '' : GRADS[P.wall.idx % GRADS.length];
-  }
-  setInterval(() => {
-    if (P.wall.mode !== 'slideshow') return;
-    P.wall.idx = (P.wall.idx + 1) % GRADS.length;
-    applyWall(); saveP();
-  }, 10 * 60 * 1000);
-  function openWalls() {
-    if (wallPop) { wallPop.remove(); wallPop = null; return; }
-    wallPop = document.createElement('div');
-    wallPop.className = 'wp-pop';
-    wallPop.style.right = '12px'; wallPop.style.bottom = '60px';
-    const draw = () => {
-      wallPop.innerHTML = `<div class="wp-h">Wallpapers</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-        ${GRADS.map((g, i) => `<button data-i="${i}" title="Use this" style="width:70px;height:44px;border-radius:8px;padding:0;background:${g}"></button>`).join('')}</div>
-        <button data-d="default">Use the normal wallpaper</button>
-        <div class="wp-row"><span>Slideshow (changes every 10 minutes)</span><button class="wp-tg ${P.wall.mode === 'slideshow' ? 'on' : ''}" data-s="1"></button></div>`;
-    };
-    draw();
-    wallPop.onclick = e => {
-      if (e.target.dataset.i != null) { P.wall.mode = 'preset'; P.wall.idx = +e.target.dataset.i; }
-      if (e.target.dataset.d) { P.wall.mode = 'default'; }
-      if (e.target.dataset.s) { P.wall.mode = P.wall.mode === 'slideshow' ? 'preset' : 'slideshow'; }
-      applyWall(); saveP(); draw();
-    };
-    document.body.appendChild(wallPop);
-  }
-  applyWall();
-
-  // ---------- 19 window peek ----------
+  // ---------- window peek (hover a taskbar button) ----------
   let peekEl = null, peekTimer = null;
   function hidePeek() { clearTimeout(peekTimer); if (peekEl) { peekEl.remove(); peekEl = null; } }
   function showPeek(btn, w) {
@@ -576,5 +449,84 @@
   document.addEventListener('mouseout', e => {
     if (e.target.closest && e.target.closest('#taskItems .tbtn, #tbPinned .tbtn')) hidePeek();
   });
-  document.addEventListener('mousedown', hidePeek, true);
+  document.addEventListener('mousedown', e => {
+    hidePeek();
+    if (clipPop && !clipPop.contains(e.target)) { clipPop.remove(); clipPop = null; }
+  }, true);
+
+  // ---------- Settings > Look and tools ----------
+  function refreshSettings() {
+    const d = document.querySelector('[data-wp-look-body]');
+    if (!d) return;
+    d.querySelector('[data-wp="tbTop"]').value = P.tbTop ? '1' : '0';
+    d.querySelector('[data-wp="night"]').value = P.night ? '1' : '0';
+    d.querySelector('[data-wp="dim"]').value = String(P.dim);
+    d.querySelector('[data-wp="clock"]').value = P.clock ? '1' : '0';
+    d.querySelector('[data-wp="corners"]').value = P.corners ? '1' : '0';
+    const ws = d.querySelector('[data-wp="ws"]');
+    ws.innerHTML = Object.keys(P.workspaces).map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('') || '<option value="">(none saved)</option>';
+  }
+  function addSection(set) {
+    if (set.dataset.wpLook || !set.dataset.extended) return;   // wait until Settings has built its own sections
+    set.dataset.wpLook = '1';
+    const h = document.createElement('h3');
+    h.id = 'sec-look-tools';
+    h.textContent = 'Look and tools';
+    const d = document.createElement('div');
+    d.setAttribute('data-wp-look-body', '');
+    d.innerHTML = `
+      <div class="opt"><label>Taskbar position</label>
+        <select data-wp="tbTop"><option value="0">Bottom</option><option value="1">Top</option></select></div>
+      <div class="opt"><label>Night light</label>
+        <select data-wp="night"><option value="0">Off</option><option value="1">On</option></select></div>
+      <div class="opt"><label>Brightness</label>
+        <input type="range" min="40" max="100" data-wp="dim"></div>
+      <div class="opt"><label>Desktop clock</label>
+        <select data-wp="clock"><option value="0">Off</option><option value="1">On</option></select></div>
+      <div class="opt"><label>Hot corners</label>
+        <select data-wp="corners"><option value="1">On</option><option value="0">Off</option></select>
+        <span class="muted">Top left shows the desktop, bottom left opens Start, bottom right opens the focus timer.</span></div>
+      <div class="opt"><label>Tools</label>
+        <div><button data-wp-btn="timer">Focus timer</button> <button data-wp-btn="clips">Clipboard history</button>
+        <button data-wp-btn="screen">Screen time</button> <button data-wp-btn="converter">Converter</button></div></div>
+      <div class="opt"><label>Workspaces</label>
+        <div><button data-wp-btn="ws-save">Save open windows</button>
+        <select data-wp="ws"></select> <button data-wp-btn="ws-open">Open</button></div>
+        <span class="muted">Opening a workspace adds its windows; it doesn't close the ones already open.</span></div>`;
+    set.appendChild(h);
+    set.appendChild(d);
+    const nav = set.querySelector('.set-nav');
+    if (nav && !nav.querySelector('[data-jump="look-tools"]')) {
+      const b = document.createElement('button');
+      b.dataset.jump = 'look-tools';
+      b.textContent = 'Look and tools';
+      nav.appendChild(b);
+    }
+    refreshSettings();
+  }
+  new MutationObserver(() => {
+    document.querySelectorAll('.set:not([data-wp-look])').forEach(addSection);
+  }).observe(document.body, { childList: true, subtree: true });
+
+  document.addEventListener('change', e => {
+    const k = e.target.dataset && e.target.dataset.wp;
+    if (!k || k === 'ws') return;
+    if (k === 'dim') P.dim = +e.target.value;
+    else P[k] = k === 'corners' ? e.target.value === '1' : e.target.value === '1';
+    applyAll();
+  });
+  document.addEventListener('input', e => {
+    if (e.target.dataset && e.target.dataset.wp === 'dim') { P.dim = +e.target.value; applyAll(); }
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-wp-btn]');
+    if (!b) return;
+    const act = b.dataset.wpBtn;
+    if (act === 'timer') toggleTimer(true);
+    if (act === 'clips') openClips();
+    if (act === 'screen') openApp('screentime');
+    if (act === 'converter') openApp('converter');
+    if (act === 'ws-save') askText('Workspace name', 'Work', n => saveWorkspace(n));
+    if (act === 'ws-open') { const sel = document.querySelector('[data-wp="ws"]'); openWorkspace(sel ? sel.value : ''); }
+  });
 })();
